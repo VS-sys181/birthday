@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a0033, #000);
+    font-family: Arial, sans-serif;
+}
+
+/* 🌙 Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* 🌸 Petals */
+.petal {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: pink;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.8;
+    animation: fallPetal 12s linear infinite;
+}
+@keyframes fallPetal {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* 💕 Floating Hearts */
+.heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff69b4, #8a4dff);
+    transform: rotate(-45deg);
+    animation: floatHeart 18s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255,105,180,0.7));
+}
+.heart::before,
+.heart::after {
+    content:'';
+    position:absolute;
+    width:30px;
+    height:30px;
+    background: linear-gradient(135deg, #ff69b4, #8a4dff);
+    border-radius:50%;
+}
+.heart::before { top:-15px; }
+.heart::after { left:15px; }
+
+@keyframes floatHeart {
+    0% { transform: translateY(120vh) rotate(-45deg); opacity:0; }
+    20% { opacity:1; }
+    100% { transform: translateY(-30vh) rotate(-45deg); opacity:0; }
+}
+
+/* 💞 Heart Trail */
+.trail {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #ff69b4, #8a4dff);
+    transform: rotate(-45deg);
+    pointer-events: none;
+    animation: fadeTrail 1s linear forwards;
+}
+.trail::before,
+.trail::after {
+    content:'';
+    position:absolute;
+    width:12px;
+    height:12px;
+    background: inherit;
+    border-radius:50%;
+}
+.trail::before { top:-6px; }
+.trail::after { left:6px; }
+
+@keyframes fadeTrail {
+    to { opacity:0; transform: scale(0.3) rotate(-45deg); }
+}
+
+/* ✉️ Envelope */
+.envelope {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:110px;
+    height:75px;
+    background:white;
+    border:2px solid #ff69b4;
+    border-radius:6px;
+    cursor:pointer;
+    z-index:10;
+}
+.envelope::before {
+    content:'';
+    position:absolute;
+    top:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    border-left:55px solid transparent;
+    border-right:55px solid transparent;
+    border-bottom:22px solid #ff69b4;
+}
+
+/* 💌 Popups */
+.popup {
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    text-align:center;
+    z-index:20;
+}
+.popup.show { display:block; }
+
+/* 🎉 Final Message */
+.final-message {
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:48px;
+    color:#ff69b4;
+    text-shadow:0 0 20px #ff69b4;
+    z-index:30;
+}
+.final-message.show { display:block; }
+
+/* 🎇 Fireworks */
+.firework {
+    position:absolute;
+    width:6px;
+    height:6px;
+    background: radial-gradient(circle, #fff, transparent);
+    border-radius:50%;
+    animation: explode 1.5s ease-out forwards;
+}
+@keyframes explode {
+    to { transform: translate(var(--x), var(--y)) scale(0); opacity:0; }
+}
+
+/* 🧸 Sticker */
+.bear {
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:url('sticker.png') no-repeat center;
+    background-size:contain;
+    animation: floatSticker 6s ease-in-out infinite;
+}
+@keyframes floatSticker {
+    50% { transform: translateY(-14px); }
+}
+.bear:nth-child(1){top:10%;left:10%}
+.bear:nth-child(2){top:20%;right:10%}
+.bear:nth-child(3){bottom:20%;left:20%}
+.bear:nth-child(4){bottom:30%;right:20%}
+.bear:nth-child(5){top:40%;left:50%}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="envelope"></div>
+
+<div class="popup" id="popup1">
+<p>Thank you for being born and being my life partner 💗</p>
+<button id="next1">Next</button>
+</div>
+
+<div class="popup" id="popup2">
+<p>Happy Birthday my hubby   , my life partner , my big supporter , my best friend , my parent , even my  cute little baccha . Ik tumhari life somehwta stressfull , responsiblities ,  and many random prblm se bhari rehti . ik utni buddhi nahi hai aapke prblm ko uss level pe sort out kar paau na stress relief jitna . but i try everyday taaki tum khush rahe. Everyday i wish kaash tumse pehle mili hoti . everyday i wish tum kahi na jaau . Everyday  i try to make myself better for u . ik someday mujhse galti hui someday tumhe samjh nahi paayi . BUT honestly i want to keep u with myself for rest of my life and try to give everything  defender fortuner plantinum ka ring ps5 and all . kabhi na kabhi de dungi . I love u with my whole heart kabhi kabhi gussa dilaate ho still i cannot live without u i love u alot .Even if life become tough each and every time  we grow together. Gussa bhi hojao tabhi mannane humesa aaungi i wish uss lunch mei maggie se jyda tumhe kuch de saku . So u just  stay happy  . tumhare pass kuch nahi hoga tabhi rahungi sab hoga tabhi gharwale nahi manne tabhi every little second i want to stay with u I love u pranav  ✨</p>
+<button id="next2">Next</button>
+</div>
+
+<div class="final-message" id="final">Happy Birthday Pranav Yaddanapudi 💖🎂</div>
+
+<!-- Stickers -->
+<div class="bear"></div>
+<div class="bear"></div>
+<div class="bear"></div>
+<div class="bear"></div>
+<div class="bear"></div>
+
+<script>
+/* 🌙 Stars */
+for(let i=0;i<120;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.top=Math.random()*100+"%";
+    s.style.left=Math.random()*100+"%";
+    document.body.appendChild(s);
+}
+
+/* 🌸 Petals */
+for(let i=0;i<25;i++){
+    let p=document.createElement("div");
+    p.className="petal";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDelay=Math.random()*12+"s";
+    document.body.appendChild(p);
+}
+
+const envelope=document.getElementById("envelope");
+const popup1=document.getElementById("popup1");
+const popup2=document.getElementById("popup2");
+const finalMsg=document.getElementById("final");
+
+/* 💕 Hearts */
+envelope.onclick=()=>{
+    envelope.style.display="none";
+    for(let i=0;i<45;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.style.left=Math.random()*100+"%";
+        h.style.animationDelay=Math.random()*18+"s";
+        document.body.appendChild(h);
+    }
+    setTimeout(()=>popup1.classList.add("show"),1200);
+};
+
+next1.onclick=()=>{
+    popup1.classList.remove("show");
+    popup2.classList.add("show");
+};
+
+next2.onclick=()=>{
+    popup2.classList.remove("show");
+    finalMsg.classList.add("show");
+
+    // 🎇 Fireworks
+    for(let i=0;i<30;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left="50%";
+        f.style.top="50%";
+        f.style.setProperty("--x",(Math.random()*400-200)+"px");
+        f.style.setProperty("--y",(Math.random()*400-200)+"px");
+        document.body.appendChild(f);
+    }
+};
+
+/* 💞 Mouse Heart Trail */
+document.addEventListener("mousemove",e=>{
+    let t=document.createElement("div");
+    t.className="trail";
+    t.style.left=e.pageX+"px";
+    t.style.top=e.pageY+"px";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),1000);
+});
+</script>
+
+</body>
+</html>
